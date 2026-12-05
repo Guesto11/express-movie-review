@@ -1,0 +1,27 @@
+import express from "express";
+import pg from "pg";
+import "dotenv/config";
+import ejs from "ejs";
+
+const app = express();
+const port = 3000;
+
+const db = new pg.Client({
+    database: process.env.DB_NAME,
+    password: process.env.DB_PASSWORD,
+    host: "localhost",
+    port: 5432,
+    user: "postgres"
+})
+
+app.use(express.urlencoded({extended: true}));
+app.use(express.static("public"));
+app.set('view engine', 'ejs');
+
+app.get("/", (req, res) => {
+    res.render("home.ejs")
+})
+
+app.listen(port, (req, res) => {
+    console.log(`Server running on port ${port}`)
+})
