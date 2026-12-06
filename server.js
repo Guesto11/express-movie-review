@@ -18,8 +18,18 @@ app.use(express.urlencoded({extended: true}));
 app.use(express.static("public"));
 app.set('view engine', 'ejs');
 
+async function getMovies(){
+    const response = await db.query("SELECT * FROM movies");
+    const movies = response.rows;
+
+    return movies;
+}
+
 app.get("/", (req, res) => {
-    res.render("home.ejs")
+    const movies = getMovies();
+    res.render("home.ejs", {
+        movies: movies
+    })
 })
 
 app.listen(port, (req, res) => {

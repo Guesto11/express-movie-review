@@ -9,9 +9,25 @@
     <link rel="icon" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" sizes="16x16" href="/favicon-16.png">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
 </head>
 <body>
     <%- include('partials/header.ejs') %>
-    test
+    
+    <div class="movies-container">
+        <div class="movie-card">
+
+            <div class="movie-poster">
+                <img src="https://images.pexels.com/photos/14997903/pexels-photo-14997903.jpeg" alt="No movie poster available" >
+            </div>
+            <div class="description">
+             <h3>Movie title</h3>
+             <h4>Personal rating</h4>
+             <p>10/10</p>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

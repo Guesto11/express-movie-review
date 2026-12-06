@@ -3,13 +3,39 @@
   --bg-tertiary: #5c5470;
   --bg-secondary: #5e5a68;
   --bg-primary: #201f19;
+
+  --font-main: "Red Hat Text", sans-serif;
 }
 
 body {
   min-height: 100vh;
-  margin: 0;
+  margin: 0 5rem;
   background-image: linear-gradient(135deg, var(--bg-primary), var(--bg-tertiary));
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
+}
+
+.movies-container{
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr);
+  gap: 20px;
+}
+
+.movie-card{
+  border-radius: 8px;
+  max-width: 20rem;
+  max-height: 60rem;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.movie-card .movie-poster img {
+  max-width: 20rem;
+  padding: 0;
+  border-radius: 8px 8px 0px 0px;
+}
+
+.movie-card .description{
+  padding: 10px;
+  font-family: var(--font-main);
 }
