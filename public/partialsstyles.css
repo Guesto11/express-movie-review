@@ -1,0 +1,54 @@
+:root {
+  --highlight: #dbd8e3;
+  --bg-tertiary: #5c5470;
+  --bg-secondary: #352f44;
+  --bg-primary: #2a2438;
+
+  --border-color: #a79ebd;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+}
+
+.header{
+    margin-top: 0.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.5rem;
+    max-width: clamp(20rem, 50rem, 75rem);
+    border-radius: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    background: rgba(255, 255, 255, 0.15);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+}
+
+.header .web-logo img{
+    max-width: clamp(2rem, 2.5rem, 5rem);
+    border-radius: 50%;
+}
+
+.header input {
+    padding: 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border-color);
+    color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+    max-width: clamp(10rem, 12rem, 20rem);
+}
+
+.header input::placeholder {
+  color: rgb(255, 255, 255);
+}
+
+.header input:focus{
+    outline: none;
+}

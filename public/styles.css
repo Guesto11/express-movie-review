@@ -1,6 +1,15 @@
 :root {
   --highlight: #dbd8e3;
   --bg-tertiary: #5c5470;
-  --bg-secondary: #352f44;
-  --bg-primary: #2a2438;
+  --bg-secondary: #5e5a68;
+  --bg-primary: #201f19;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-image: linear-gradient(135deg, var(--bg-primary), var(--bg-tertiary));
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
 }
