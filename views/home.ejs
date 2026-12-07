@@ -16,18 +16,25 @@
 <body>
     <%- include('partials/header.ejs') %>
     
-    <div class="movies-container">
-        <div class="movie-card">
+   <div class="movies-container">
+    <% if (locals.movies && locals.movies.length > 0) { %>
+        <% movies.forEach(movie => { %>
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img
+                        src="<%= movie.movie_poster || 'https://images.pexels.com/photos/14997903/pexels-photo-14997903.jpeg' %>"
+                    >
+                </div>
 
-            <div class="movie-poster">
-                <img src="https://images.pexels.com/photos/14997903/pexels-photo-14997903.jpeg" alt="No movie poster available" >
+                <div class="description">
+                    <h3><%= movie.movie_title %></h3>
+                    <h4>Personal rating</h4>
+                    <p><%= movie.rating %>/10</p>
+                    <a href="/movie/<%= movie.id %>">View Full Movie Rating</a>
+                </div>
             </div>
-            <div class="description">
-             <h3>Movie title</h3>
-             <h4>Personal rating</h4>
-             <p>10/10</p>
-            </div>
-        </div>
-    </div>
+        <% }); %>
+    <% } %>
+</div>
 </body>
 </html>

@@ -13,6 +13,7 @@ const db = new pg.Client({
     port: 5432,
     user: "postgres"
 })
+db.connect()
 
 app.use(express.urlencoded({extended: true}));
 app.use(express.static("public"));
@@ -20,13 +21,14 @@ app.set('view engine', 'ejs');
 
 async function getMovies(){
     const response = await db.query("SELECT * FROM movies");
-    const movies = response.rows;
+    const movies = await response.rows;
 
     return movies;
 }
 
-app.get("/", (req, res) => {
-    const movies = getMovies();
+app.get("/", async (req, res) => {
+    const movies = await getMovies();
+    console.log(movies)
     res.render("home.ejs", {
         movies: movies
     })
