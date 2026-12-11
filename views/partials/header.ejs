@@ -14,13 +14,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="header">
-        <div class="web-logo">
-            <img src="/logo.png" alt="">
-        </div>
-        <form action="/search" method="GET">
-            <input type="text" name="search" id="" placeholder="Search movies...">
-        </form>
+<header class="header">
+    <div class="web-logo">
+        <a href="/"><img src="/logo.png" alt="Site logo"></a>
     </div>
+
+    <form action="/search" method="GET">
+        <input type="text" name="search" placeholder="Search movies...">
+    </form>
+
+    <a href="/login" class="login-btn">Login</a>
+</header>
 </body>
 </html>
